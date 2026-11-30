@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>程式冒險島 3D</title>
+<style>
+:root{--bg:#0e1822;--pn:#16232f;--ac:#3ad0ff;--wa:#ff9a4a;--tx:#e8f1f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px "Microsoft JhengHei",sans-serif;display:flex;min-height:100vh}
+#stage{flex:1;position:relative;min-height:100vh}#c{width:100%;height:100%;display:block;touch-action:none}
+#side{width:340px;background:var(--pn);padding:14px;overflow:auto;max-height:100vh}
+h1{font-size:20px;margin:0 0 8px}button,select,input{font:inherit}
+button{background:#244155;color:var(--tx);border:1px solid var(--ac);border-radius:6px;padding:8px 12px;cursor:pointer;margin:3px 0}
+button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible{outline:3px solid var(--wa)}button.sel{background:var(--ac);color:#000}
+.pl{padding:5px 8px;margin:3px 0;border-radius:6px;background:#1d3140}.pl.cur{background:#3b5a34;font-weight:bold}
+#log{height:120px;overflow:auto;background:#0c141c;padding:6px;font-size:13px;margin-top:8px}
+.ov{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:9}.ov>div{background:var(--pn);padding:22px;border-radius:10px;min-width:300px;max-width:90vw}
+.ov input{display:block;margin:5px 0;width:100%;padding:6px}.hide{display:none!important}
+#dice{font-size:26px}#msg{color:var(--wa);min-height:22px;white-space:pre-line}
+@media(max-width:800px){body{flex-direction:column}#stage{min-height:55vh;height:55vh}#side{width:100%;max-height:none}}
+</style></head><body>
+<div id="stage"><canvas id="c"></canvas></div>
+<div id="side"><h1>🏝 程式冒險島</h1>
+<div id="turn"></div><div id="next" style="font-size:13px;opacity:.85"></div><div id="players"></div><div id="dice">🎲 -</div><div id="msg" role="status"></div>
+<div id="actions"></div>
+<div><button id="vw">切換頂視</button> <button id="sk">跳過動畫</button> <label><input type="checkbox" id="au" checked> 自動運鏡</label> <label><input type="checkbox" id="lp"> 低效能模式</label> <button id="ru">規則</button></div>
+<div style="font-size:12px;opacity:.7;margin-top:6px">操作:Tab 切換按鈕、Enter 確認;Esc 跳過動畫;點選答案後按「送出答案」。</div><div id="log" aria-live="polite"></div></div>
+<div class="ov" id="setup"><div><h1>🏝 程式冒險島 3D</h1>人數:<select id="cnt"><option>2</option><option>3</option><option>4</option></select>
+<input placeholder="玩家1"><input placeholder="玩家2"><input placeholder="玩家3"><input placeholder="玩家4">
+<button id="go">開始遊戲</button></div></div>
+<div class="ov hide" id="over"><div><h1 id="ot"></h1><div id="rk"></div><button id="again">再玩一局(同玩家)</button> <button id="change">更換玩家</button></div></div>
+<div class="ov hide" id="rules"><div><h1>規則</h1><p>擲骰前進,20 格 (0 起點~19 城堡)。問答格答對 +10,答錯不扣分;幸運/陷阱隨機事件,事件移動不連鎖。首位到城堡者觸發結束,<b>總分最高者勝</b>,同分先到者勝。</p><div id="ver" style="font-size:12px;opacity:.7;margin:8px 0"></div><button id="rc">關閉</button></div></div>
+<script type="module" src="/static/game.js"></script></body></html>
